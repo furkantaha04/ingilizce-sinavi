@@ -8,6 +8,8 @@ import { veryTooEnoughQuestions } from './veryTooEnough';
 import { tagQuestionsQuestions } from './tagQuestions';
 import { agreementQuestions } from './agreement';
 import { comparativesQuantifiersQuestions } from './comparativesQuantifiers';
+import { modalsQuestions } from './modals';
+import { asImperativesTimeClausesQuestions } from './asImperativesTimeClauses';
 
 export const grammarSections: GrammarSection[] = [
   {
@@ -72,5 +74,19 @@ export const grammarSections: GrammarSection[] = [
     titleTr: 'Karşılaştırma Sıfatları ve Miktar Belirteçleri',
     description: 'Sıfat derecelendirme (daha / en) ve some, any, much, many, a few, a little kullanımlarını öğrenin.',
     questions: comparativesQuantifiersQuestions,
+  },
+  {
+    id: 10,
+    title: 'Modals (Advice, Obligation, Ability, Request, Permission & Possibility)',
+    titleTr: 'Kipler (Tavsiye, Zorunluluk, Yetenek, Rica, İzin ve Olasılık)',
+    description: 'Should, must, have to, can, could, may, might ve would kullanımlarını farklı durumlarla pekiştirin.',
+    questions: modalsQuestions,
+  },
+  {
+    id: 11,
+    title: 'As...as, Imperatives & Time Clauses (When, While, Before, After, As soon as)',
+    titleTr: 'Eşitlik Kalıbı, Emir Cümleleri ve Zaman Bağlaçları',
+    description: 'As...as karşılaştırmaları, olumlu/olumsuz emir cümleleri ve when, while, before, after, as soon as bağlaçlarını öğrenin.',
+    questions: asImperativesTimeClausesQuestions,
   },
 ];

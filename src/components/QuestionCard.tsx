@@ -5,7 +5,7 @@ interface QuestionCardProps {
   question: GrammarQuestion;
   questionNumber: number;
   totalQuestions: number;
-  onAnswer: (isCorrect: boolean) => void;
+  onAnswer: (isCorrect: boolean, selectedAnswer?: string) => void;
 }
 
 function cleanText(str: string): string {
@@ -136,7 +136,10 @@ export default function QuestionCard({ question, questionNumber, totalQuestions,
   };
 
   const handleNext = () => {
-    onAnswer(isCorrect);
+    const chosenAnswer = question.type === 'fill-in-the-blank'
+      ? userAnswer.trim()
+      : (selectedOption ?? '');
+    onAnswer(isCorrect, chosenAnswer);
   };
 
   const renderSentence = () => {
@@ -147,19 +150,30 @@ export default function QuestionCard({ question, questionNumber, totalQuestions,
       ? (question as FillInTheBlankQuestion).correctAnswers[0]
       : (question as MultipleChoiceQuestion).correctAnswer;
 
+    const blankCount = parts.length - 1;
+    const splitAnswers = primaryAnswer.split(/\s*\/\s*/);
+    const hasSplitMatch = blankCount > 1 && splitAnswers.length === blankCount;
+
     return (
       <p className="text-base sm:text-lg leading-relaxed font-medium text-gray-800">
-        {parts[0]}
-        <span className={`inline-block min-w-[100px] px-2 py-0.5 border-b-2 mx-1 text-center font-bold transition-all ${
-          showResult
-            ? isCorrect
-              ? 'border-green-500 text-green-600 bg-green-50 rounded-t'
-              : 'border-red-500 text-red-600 bg-red-50 rounded-t'
-            : 'border-blue-500 text-blue-600'
-        }`}>
-          {showResult ? primaryAnswer : '______'}
-        </span>
-        {parts[1]}
+        {parts.map((part, idx) => (
+          <span key={idx}>
+            {part}
+            {idx < blankCount && (
+              <span className={`inline-block min-w-[80px] sm:min-w-[100px] px-2 py-0.5 border-b-2 mx-1 text-center font-bold transition-all ${
+                showResult
+                  ? isCorrect
+                    ? 'border-green-500 text-green-600 bg-green-50 rounded-t'
+                    : 'border-red-500 text-red-600 bg-red-50 rounded-t'
+                  : 'border-blue-500 text-blue-600'
+              }`}>
+                {showResult
+                  ? (hasSplitMatch ? splitAnswers[idx] : (idx === 0 ? primaryAnswer : '______'))
+                  : '______'}
+              </span>
+            )}
+          </span>
+        ))}
       </p>
     );
   };

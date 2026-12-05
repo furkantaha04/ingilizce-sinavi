@@ -55,6 +55,14 @@ export interface QuizResult {
   date: string;
 }
 
+export interface WrongAnswerDetail {
+  questionNumber: number;
+  sentence: string;
+  userAnswer: string;
+  correctAnswer: string;
+  explanation?: string;
+}
+
 export interface FlashcardProgress {
   sectionId: number;
   learnedWordIds: number[];

@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { grammarSections } from '../data/grammar';
-import type { GrammarQuestion } from '../types';
+import type { GrammarQuestion, WrongAnswerDetail } from '../types';
 import QuestionCard from '../components/QuestionCard';
 import ProgressBar from '../components/ProgressBar';
 import QuizResultScreen from '../components/QuizResultScreen';
@@ -33,11 +33,29 @@ export default function GrammarQuizPage({ sectionId, onNavigate }: GrammarQuizPa
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
+  const [wrongAnswers, setWrongAnswers] = useState<WrongAnswerDetail[]>([]);
   const [finished, setFinished] = useState(false);
 
-  const handleAnswer = useCallback((isCorrect: boolean) => {
+  const handleAnswer = useCallback((isCorrect: boolean, selectedAnswer?: string) => {
     const newScore = isCorrect ? score + 1 : score;
     const newWrong = isCorrect ? wrongCount : wrongCount + 1;
+
+    if (!isCorrect && quizQuestions[currentIndex]) {
+      const q = quizQuestions[currentIndex];
+      const correctAns = q.type === 'fill-in-the-blank'
+        ? q.correctAnswers.join(' / ')
+        : q.correctAnswer;
+      setWrongAnswers(prev => [
+        ...prev,
+        {
+          questionNumber: currentIndex + 1,
+          sentence: q.sentence,
+          userAnswer: selectedAnswer ?? '',
+          correctAnswer: correctAns,
+          explanation: q.explanation,
+        },
+      ]);
+    }
 
     if (currentIndex + 1 >= quizQuestions.length) {
       saveQuizResult(sectionId, newScore, quizQuestions.length, 'grammar');
@@ -49,7 +67,7 @@ export default function GrammarQuizPage({ sectionId, onNavigate }: GrammarQuizPa
       setWrongCount(newWrong);
       setCurrentIndex(prev => prev + 1);
     }
-  }, [currentIndex, quizQuestions.length, score, wrongCount, sectionId]);
+  }, [currentIndex, quizQuestions, score, wrongCount, sectionId]);
 
   const handleRetry = useCallback(() => {
     if (section) {
@@ -57,6 +75,7 @@ export default function GrammarQuizPage({ sectionId, onNavigate }: GrammarQuizPa
       setCurrentIndex(0);
       setScore(0);
       setWrongCount(0);
+      setWrongAnswers([]);
       setFinished(false);
     }
   }, [section]);
@@ -79,6 +98,7 @@ export default function GrammarQuizPage({ sectionId, onNavigate }: GrammarQuizPa
           score={score}
           total={quizQuestions.length}
           sectionTitle={`${section.title} — ${section.titleTr}`}
+          wrongAnswers={wrongAnswers}
           onRetry={handleRetry}
           onHome={() => onNavigate('home')}
         />

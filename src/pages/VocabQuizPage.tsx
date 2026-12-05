@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { vocabularyWords, vocabQuizQuestions } from '../data/vocabulary';
-import type { VocabQuizQuestion } from '../types';
+import type { VocabQuizQuestion, WrongAnswerDetail } from '../types';
 import VocabQuestionCard from '../components/VocabQuestionCard';
 import ProgressBar from '../components/ProgressBar';
 import QuizResultScreen from '../components/QuizResultScreen';
@@ -34,6 +34,7 @@ export default function VocabQuizMenuPage({ onNavigate }: VocabQuizPageProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
+  const [wrongAnswers, setWrongAnswers] = useState<WrongAnswerDetail[]>([]);
   const [quizMode, setQuizMode] = useState<'menu' | 'quiz' | 'result'>('menu');
 
   const startQuiz = useCallback((sectionId: number | 'all') => {
@@ -52,12 +53,27 @@ export default function VocabQuizMenuPage({ onNavigate }: VocabQuizPageProps) {
     setCurrentIndex(0);
     setScore(0);
     setWrongCount(0);
+    setWrongAnswers([]);
     setQuizMode('quiz');
   }, []);
 
-  const handleAnswer = useCallback((isCorrect: boolean) => {
+  const handleAnswer = useCallback((isCorrect: boolean, selectedAnswer?: string) => {
     const newScore = isCorrect ? score + 1 : score;
     const newWrong = isCorrect ? wrongCount : wrongCount + 1;
+
+    if (!isCorrect && quizQuestions[currentIndex]) {
+      const q = quizQuestions[currentIndex];
+      setWrongAnswers(prev => [
+        ...prev,
+        {
+          questionNumber: currentIndex + 1,
+          sentence: q.sentence,
+          userAnswer: selectedAnswer ?? '',
+          correctAnswer: `${q.correctAnswer} (${q.optionMeanings[q.correctAnswer] ?? ''})`,
+          explanation: q.sentenceTr,
+        },
+      ]);
+    }
 
     if (currentIndex + 1 >= quizQuestions.length) {
       saveQuizResult(selectedSection ?? 0, newScore, quizQuestions.length, 'vocab');
@@ -69,7 +85,7 @@ export default function VocabQuizMenuPage({ onNavigate }: VocabQuizPageProps) {
       setWrongCount(newWrong);
       setCurrentIndex(prev => prev + 1);
     }
-  }, [currentIndex, quizQuestions.length, score, wrongCount, selectedSection]);
+  }, [currentIndex, quizQuestions, score, wrongCount, selectedSection]);
 
   if (quizMode === 'result') {
     const label = selectedSection === 0
@@ -81,6 +97,7 @@ export default function VocabQuizMenuPage({ onNavigate }: VocabQuizPageProps) {
           score={score}
           total={quizQuestions.length}
           sectionTitle={label}
+          wrongAnswers={wrongAnswers}
           onRetry={() => startQuiz(selectedSection === 0 ? 'all' : selectedSection!)}
           onHome={() => setQuizMode('menu')}
         />

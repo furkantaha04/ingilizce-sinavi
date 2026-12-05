@@ -7,6 +7,7 @@ interface HomePageProps {
 
 export default function HomePage({ onNavigate }: HomePageProps) {
   const completedFlashcardSections = getFlashcardCompletedSections();
+  const totalGrammarQuestions = grammarSections.reduce((sum, sec) => sum + sec.questions.length, 0);
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
@@ -19,7 +20,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           İngilizce A2 Seviye Quiz &amp; Kelime Ezber
         </h1>
         <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto">
-          45'er soruluk havuzlardan rastgele 15 soru seçen 9 gramer testi ve 144 kelimelik interaktif ezber kartları.
+          45'er soruluk havuzlardan rastgele 15 soru seçen {grammarSections.length} gramer testi ve 144 kelimelik interaktif ezber kartları.
         </p>
       </div>
 
@@ -31,7 +32,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <h2 className="text-2xl font-bold text-gray-800">Gramer Quizleri</h2>
           </div>
           <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-            9 Bölüm • 405 Soru Havuzu
+            {grammarSections.length} Bölüm • {totalGrammarQuestions} Soru Havuzu
           </span>
         </div>
 

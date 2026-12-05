@@ -5,7 +5,7 @@ interface VocabQuestionCardProps {
   question: VocabQuizQuestion;
   questionNumber: number;
   totalQuestions: number;
-  onAnswer: (isCorrect: boolean) => void;
+  onAnswer: (isCorrect: boolean, selectedAnswer?: string) => void;
 }
 
 export default function VocabQuestionCard({ question, questionNumber, totalQuestions, onAnswer }: VocabQuestionCardProps) {
@@ -21,10 +21,11 @@ export default function VocabQuestionCard({ question, questionNumber, totalQuest
   }, [showResult]);
 
   const handleNext = useCallback(() => {
+    const answerToReport = selectedOption ?? '';
     setSelectedOption(null);
     setShowResult(false);
-    onAnswer(isCorrect);
-  }, [isCorrect, onAnswer]);
+    onAnswer(isCorrect, answerToReport);
+  }, [isCorrect, onAnswer, selectedOption]);
 
   const renderSentence = () => {
     const parts = question.sentence.split(/_{3,}/);
