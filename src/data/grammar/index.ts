@@ -10,6 +10,8 @@ import { agreementQuestions } from './agreement';
 import { comparativesQuantifiersQuestions } from './comparativesQuantifiers';
 import { modalsQuestions } from './modals';
 import { asImperativesTimeClausesQuestions } from './asImperativesTimeClauses';
+import { pastContinuousQuestions } from './pastContinuous';
+import { pastVsContinuousQuestions } from './pastVsContinuous';
 
 export const grammarSections: GrammarSection[] = [
   {
@@ -88,5 +90,19 @@ export const grammarSections: GrammarSection[] = [
     titleTr: 'Eşitlik Kalıbı, Emir Cümleleri ve Zaman Bağlaçları',
     description: 'As...as karşılaştırmaları, olumlu/olumsuz emir cümleleri ve when, while, before, after, as soon as bağlaçlarını öğrenin.',
     questions: asImperativesTimeClausesQuestions,
+  },
+  {
+    id: 12,
+    title: 'Past Continuous Tense',
+    titleTr: 'Şimdiki Zamanın Hikayesi (was/were + V-ing)',
+    description: 'Geçmişte belirli bir anda devam eden eylemleri, paralel olayları, yazım kurallarını ve while/when kullanımını pekiştirin.',
+    questions: pastContinuousQuestions,
+  },
+  {
+    id: 13,
+    title: 'Past Continuous vs. Simple Past',
+    titleTr: 'Past Continuous ve Simple Past Karşılaştırması',
+    description: 'Geçmişte devam eden uzun eylemler ile onları kesen veya peş peşe gerçekleşen anlık olayları ayırt edin.',
+    questions: pastVsContinuousQuestions,
   },
 ];

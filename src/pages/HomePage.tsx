@@ -20,7 +20,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           İngilizce A2 Seviye Quiz &amp; Kelime Ezber
         </h1>
         <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto">
-          45'er soruluk havuzlardan rastgele 15 soru seçen {grammarSections.length} gramer testi ve 144 kelimelik interaktif ezber kartları.
+          Soru havuzlarından rastgele 15 soru seçen {grammarSections.length} gramer testi ve 144 kelimelik interaktif ezber kartları.
         </p>
       </div>
 
@@ -71,7 +71,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
-                  <span>🎯 45 sorudan rastgele 15</span>
+                  <span>🎯 {section.questions.length} sorudan rastgele {Math.min(15, section.questions.length)}</span>
                   <span className="font-semibold text-blue-600 group-hover:translate-x-1 transition-transform">Başla →</span>
                 </div>
               </button>

@@ -219,7 +219,7 @@ export default function QuestionCard({ question, questionNumber, totalQuestions,
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-4">
           {(question as MultipleChoiceQuestion).options.map((option, idx) => {
             const q = question as MultipleChoiceQuestion;
-            let btnClass = 'w-full text-left px-3 sm:px-4 py-3 rounded-xl border-2 font-medium transition-all duration-200 text-sm sm:text-base ';
+            let btnClass = 'w-full text-left px-3 sm:px-4 py-3 rounded-xl border-2 font-medium transition-all duration-200 text-sm sm:text-base flex items-start gap-2.5 ';
 
             if (showResult) {
               if (option === q.correctAnswer) {
@@ -240,10 +240,10 @@ export default function QuestionCard({ question, questionNumber, totalQuestions,
                 disabled={showResult}
                 className={btnClass}
               >
-                <span className="inline-block w-6 h-6 rounded-full bg-gray-100 text-center leading-6 text-xs text-gray-600 font-bold mr-2 shrink-0">
+                <span className="inline-block w-6 h-6 rounded-full bg-gray-100 text-center leading-6 text-xs text-gray-600 font-bold mt-0.5 shrink-0">
                   {String.fromCharCode(65 + idx)}
                 </span>
-                {option}
+                <span className="leading-snug">{option}</span>
               </button>
             );
           })}

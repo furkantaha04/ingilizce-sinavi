@@ -64,7 +64,15 @@ export default function QuizResultScreen({
           </div>
         </div>
 
-        <p className="text-lg font-bold text-gray-800 mb-1">
+        <div className="flex items-center justify-center gap-3 mb-2 flex-wrap">
+          <span className="px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200 text-sm font-bold">
+            ✓ {score} Doğru
+          </span>
+          <span className="px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-sm font-bold">
+            ✕ {total - score} Yanlış
+          </span>
+        </div>
+        <p className="text-base sm:text-lg font-bold text-gray-800 mb-1">
           {score} / {total} Doğru ({percentage} / 100 Puan)
         </p>
         <p className="text-sm text-gray-500 mb-8">{message}</p>
