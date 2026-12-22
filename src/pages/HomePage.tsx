@@ -1,4 +1,5 @@
 import { grammarSections } from '../data/grammar';
+import { vocabularyWords } from '../data/vocabulary';
 import { getBestScore, getFlashcardCompletedSections } from '../hooks/useStorage';
 
 interface HomePageProps {
@@ -8,6 +9,7 @@ interface HomePageProps {
 export default function HomePage({ onNavigate }: HomePageProps) {
   const completedFlashcardSections = getFlashcardCompletedSections();
   const totalGrammarQuestions = grammarSections.reduce((sum, sec) => sum + sec.questions.length, 0);
+  const totalFlashcardSections = Math.ceil(vocabularyWords.length / 25);
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
@@ -20,7 +22,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           İngilizce A2 Seviye Quiz &amp; Kelime Ezber
         </h1>
         <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto">
-          Soru havuzlarından rastgele 15 soru seçen {grammarSections.length} gramer testi ve 144 kelimelik interaktif ezber kartları.
+          Soru havuzlarından rastgele 15 soru seçen {grammarSections.length} gramer testi ve {vocabularyWords.length} kelimelik interaktif ezber kartları.
         </p>
       </div>
 
@@ -88,7 +90,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <h2 className="text-2xl font-bold text-gray-800">Kelime Çalışma Merkezi</h2>
           </div>
           <span className="text-xs font-semibold text-purple-600 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
-            144 Hedef Kelime
+            {vocabularyWords.length} Hedef Kelime
           </span>
         </div>
 
@@ -130,12 +132,12 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 25'erli Ezber Kartları
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                144 kelimeyi 6 bölümlük akıllı destelerle öğrenin. "Doğru (Biliyorum)" ile kartı tamamlayın, "Yanlış (Tekrar Et)" ile destenin sonuna ekleyip tekrar edin.
+                {vocabularyWords.length} kelimeyi {totalFlashcardSections} bölümlük akıllı destelerle öğrenin. "Doğru (Biliyorum)" ile kartı tamamlayın, "Yanlış (Tekrar Et)" ile destenin sonuna ekleyip tekrar edin.
               </p>
             </div>
             <div>
               <div className="flex gap-1.5 flex-wrap mb-3">
-                {[1, 2, 3, 4, 5, 6].map(i => (
+                {Array.from({ length: totalFlashcardSections }, (_, idx) => idx + 1).map(i => (
                   <span
                     key={i}
                     className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${

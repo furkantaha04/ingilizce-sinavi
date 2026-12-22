@@ -15,14 +15,20 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled;
 }
 
-const sections = [
-  { id: 1, label: 'Bölüm 1 (1–25)',    start: 0,   end: 25  },
-  { id: 2, label: 'Bölüm 2 (26–50)',   start: 25,  end: 50  },
-  { id: 3, label: 'Bölüm 3 (51–75)',   start: 50,  end: 75  },
-  { id: 4, label: 'Bölüm 4 (76–100)',  start: 75,  end: 100 },
-  { id: 5, label: 'Bölüm 5 (101–125)', start: 100, end: 125 },
-  { id: 6, label: 'Bölüm 6 (126–144)', start: 125, end: 144 },
-];
+const SECTION_SIZE = 25;
+const sections = Array.from(
+  { length: Math.ceil(vocabularyWords.length / SECTION_SIZE) },
+  (_, i) => {
+    const start = i * SECTION_SIZE;
+    const end = Math.min(start + SECTION_SIZE, vocabularyWords.length);
+    return {
+      id: i + 1,
+      label: `Bölüm ${i + 1} (${start + 1}–${end})`,
+      start,
+      end,
+    };
+  }
+);
 
 interface VocabQuizPageProps {
   onNavigate: (page: string) => void;

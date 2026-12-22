@@ -6,8 +6,8 @@ import ProgressBar from '../components/ProgressBar';
 import Congratulations from '../components/Congratulations';
 import { saveFlashcardSection, getFlashcardCompletedSections } from '../hooks/useStorage';
 
-const TOTAL_SECTIONS = 6;
 const SECTION_SIZE = 25;
+const TOTAL_SECTIONS = Math.ceil(vocabularyWords.length / SECTION_SIZE);
 
 function getSectionWords(sectionId: number): VocabularyWord[] {
   const start = (sectionId - 1) * SECTION_SIZE;
@@ -128,7 +128,7 @@ export default function FlashcardPage({ onNavigate }: FlashcardPageProps) {
     <div className="max-w-2xl mx-auto px-4 py-8">
       <h2 className="text-2xl font-bold text-gray-800 mb-2">🃏 Ezber Kartları</h2>
       <p className="text-gray-500 mb-6">
-        Her bölümde 25 kelimelik (son bölüm 19 kelime) kart destesi. Tüm kartları "Doğru" işaretleyene kadar devam edin!
+        Her bölümde {SECTION_SIZE} kelimelik (son bölüm {vocabularyWords.length % SECTION_SIZE || SECTION_SIZE} kelime) kart destesi. Tüm kartları "Doğru" işaretleyene kadar devam edin!
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {Array.from({ length: TOTAL_SECTIONS }, (_, i) => i + 1).map(sectionId => {
