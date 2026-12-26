@@ -278,11 +278,17 @@ export default function QuestionCard({ question, questionNumber, totalQuestions,
                 </span>
               </p>
             )}
-            <div className="pt-2 border-t border-gray-200">
+            <div className="pt-2 border-t border-gray-200 space-y-1.5">
               <p className="text-sm text-gray-700 leading-relaxed">
                 <span className="font-bold text-blue-600">💡 Dilbilgisi Açıklaması:</span>{' '}
                 {question.explanation}
               </p>
+              {question.type === 'multiple-choice' && (question as MultipleChoiceQuestion).summary && (
+                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed bg-white/80 border border-gray-200 rounded-lg px-3 py-2">
+                  <span className="font-bold text-indigo-600">📌 Kısa Kural Özeti:</span>{' '}
+                  {(question as MultipleChoiceQuestion).summary}
+                </p>
+              )}
             </div>
           </div>
 

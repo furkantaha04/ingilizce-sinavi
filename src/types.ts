@@ -18,6 +18,7 @@ export interface MultipleChoiceQuestion {
   options: string[];
   correctAnswer: string;
   explanation: string; // Turkish grammar explanation
+  summary?: string; // Short Turkish rule summary
 }
 
 export type GrammarQuestion = FillInTheBlankQuestion | MultipleChoiceQuestion;
@@ -61,6 +62,7 @@ export interface WrongAnswerDetail {
   userAnswer: string;
   correctAnswer: string;
   explanation?: string;
+  topic?: string;
 }
 
 export interface FlashcardProgress {

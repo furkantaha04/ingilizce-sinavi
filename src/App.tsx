@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage';
 import GrammarQuizPage from './pages/GrammarQuizPage';
 import VocabQuizPage from './pages/VocabQuizPage';
 import FlashcardPage from './pages/FlashcardPage';
+import MixedReviewPage from './pages/MixedReviewPage';
 
 type PageState = {
   page: string;
@@ -33,6 +34,8 @@ export default function App() {
         return <VocabQuizPage onNavigate={handleNavigate} />;
       case 'flashcardMenu':
         return <FlashcardPage onNavigate={handleNavigate} />;
+      case 'mixedReview':
+        return <MixedReviewPage onNavigate={handleNavigate} />;
       default:
         return <HomePage onNavigate={handleNavigate} />;
     }

@@ -12,6 +12,7 @@ import { modalsQuestions } from './modals';
 import { asImperativesTimeClausesQuestions } from './asImperativesTimeClauses';
 import { pastContinuousQuestions } from './pastContinuous';
 import { pastVsContinuousQuestions } from './pastVsContinuous';
+import { pronounsQuestions } from './pronouns';
 
 export const grammarSections: GrammarSection[] = [
   {
@@ -104,5 +105,12 @@ export const grammarSections: GrammarSection[] = [
     titleTr: 'Past Continuous ve Simple Past Karşılaştırması',
     description: 'Geçmişte devam eden uzun eylemler ile onları kesen veya peş peşe gerçekleşen anlık olayları ayırt edin.',
     questions: pastVsContinuousQuestions,
+  },
+  {
+    id: 14,
+    title: 'Zamirler (Pronouns: him, his, us, them, myself)',
+    titleTr: 'Özne, Nesne, İyelik ve Dönüşlü Zamirler',
+    description: 'Fiil/edat sonrası nesne zamirlerini, iyelik sıfat/zamirlerini ve dönüşlü zamirleri (him, his, us, them, myself) pekiştirin.',
+    questions: pronounsQuestions,
   },
 ];

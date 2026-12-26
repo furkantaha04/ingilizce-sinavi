@@ -16,7 +16,13 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 function pickRandomQuestions(questions: GrammarQuestion[], count: number): GrammarQuestion[] {
-  return shuffleArray(questions).slice(0, count);
+  return shuffleArray(questions)
+    .slice(0, count)
+    .map(q =>
+      q.type === 'multiple-choice'
+        ? { ...q, options: shuffleArray(q.options) }
+        : q
+    );
 }
 
 interface GrammarQuizPageProps {
@@ -99,6 +105,7 @@ export default function GrammarQuizPage({ sectionId, onNavigate }: GrammarQuizPa
           total={quizQuestions.length}
           sectionTitle={`${section.title} — ${section.titleTr}`}
           wrongAnswers={wrongAnswers}
+          retryLabel={`🔄 Yeni ${quizQuestions.length} Soru Çek`}
           onRetry={handleRetry}
           onHome={() => onNavigate('home')}
         />

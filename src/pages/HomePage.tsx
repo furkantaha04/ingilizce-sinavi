@@ -1,6 +1,7 @@
 import { grammarSections } from '../data/grammar';
 import { vocabularyWords } from '../data/vocabulary';
 import { getBestScore, getFlashcardCompletedSections } from '../hooks/useStorage';
+import { getMixedReviewSummary, MIXED_REVIEW_SECTION_ID } from '../utils/mixedReview';
 
 interface HomePageProps {
   onNavigate: (page: string, params?: Record<string, unknown>) => void;
@@ -10,6 +11,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
   const completedFlashcardSections = getFlashcardCompletedSections();
   const totalGrammarQuestions = grammarSections.reduce((sum, sec) => sum + sec.questions.length, 0);
   const totalFlashcardSections = Math.ceil(vocabularyWords.length / 25);
+  const mixedSummary = getMixedReviewSummary();
+  const mixedBest = getBestScore(MIXED_REVIEW_SECTION_ID, 'grammar');
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
@@ -25,6 +28,40 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           Soru havuzlarından rastgele 15 soru seçen {grammarSections.length} gramer testi ve {vocabularyWords.length} kelimelik interaktif ezber kartları.
         </p>
       </div>
+
+      {/* Mixed General Review */}
+      <section className="mb-10">
+        <button
+          onClick={() => onNavigate('mixedReview')}
+          className="w-full text-left bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 hover:from-indigo-700 hover:via-blue-700 hover:to-purple-700 text-white rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 p-5 sm:p-6 group active:scale-[0.99]"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-2 flex-wrap">
+                <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">
+                  Tüm Konulardan Karma
+                </span>
+                {mixedBest !== null && (
+                  <span className="text-xs font-bold bg-white text-indigo-700 px-2.5 py-0.5 rounded-full">
+                    En İyi: {mixedBest}/15
+                  </span>
+                )}
+              </div>
+              <h2 className="text-xl sm:text-2xl font-extrabold mb-1">
+                🎲 Genel Tekrar Testi (15 Soru)
+              </h2>
+              <p className="text-sm text-white/90 leading-relaxed max-w-2xl">
+                {mixedSummary.grammarTopicCount} gramer konusu ve kelime quizinden ({mixedSummary.totalQuestions} soruluk havuz) her seferinde her konudan 1&apos;er soru çekerek karışık 15 soruluk tekrar testi oluşturur.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white text-indigo-700 font-bold text-sm sm:text-base shadow-sm group-hover:translate-x-0.5 transition-transform">
+                Teste Başla →
+              </span>
+            </div>
+          </div>
+        </button>
+      </section>
 
       {/* Grammar Section */}
       <section className="mb-12">

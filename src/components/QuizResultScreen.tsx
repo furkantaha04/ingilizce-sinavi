@@ -5,6 +5,7 @@ interface QuizResultScreenProps {
   total: number;
   sectionTitle: string;
   wrongAnswers?: WrongAnswerDetail[];
+  retryLabel?: string;
   onRetry: () => void;
   onHome: () => void;
 }
@@ -14,6 +15,7 @@ export default function QuizResultScreen({
   total,
   sectionTitle,
   wrongAnswers = [],
+  retryLabel,
   onRetry,
   onHome,
 }: QuizResultScreenProps) {
@@ -82,7 +84,7 @@ export default function QuizResultScreen({
             onClick={onRetry}
             className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
           >
-            🔄 Tekrar Çöz / Yeni Sınav ({total} Soru)
+            {retryLabel ?? `🔄 Tekrar Çöz / Yeni Sınav (${total} Soru)`}
           </button>
           <button
             onClick={onHome}
@@ -111,10 +113,15 @@ export default function QuizResultScreen({
                 key={`${item.questionNumber}-${idx}`}
                 className="p-4 rounded-xl bg-slate-50 border border-gray-200 text-left"
               >
-                <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap mb-1.5">
                   <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
                     Soru {item.questionNumber}
                   </span>
+                  {item.topic && (
+                    <span className="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                      {item.topic}
+                    </span>
+                  )}
                 </div>
                 <p className="text-sm sm:text-base font-medium text-gray-800 mb-2.5">
                   {item.sentence}
